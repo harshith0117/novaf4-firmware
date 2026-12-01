@@ -1,0 +1,29 @@
+name: Build Betaflight NOVAF4
+on:
+  workflow_dispatch:
+  push:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install build tools
+        run: sudo apt-get update && sudo apt-get install -y build-essential git curl ca-certificates bzip2 xz-utils unzip xxd python3 python-is-python3
+      - name: Clone Betaflight 2026.6.2
+        run: git clone --depth 1 --branch 2026.6.2 https://github.com/betaflight/betaflight.git bf
+      - name: Install ARM SDK & configs
+        working-directory: bf
+        run: |
+          make arm_sdk_install
+          make configs
+          mkdir -p src/config/configs/ZERO/NOVAF4
+          cp ../config.h src/config/configs/ZERO/NOVAF4/config.h
+      - name: Compile NOVAF4 firmware
+        working-directory: bf
+        run: make -j 4 NOVAF4
+      - name: Upload HEX artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: betaflight_2026.6.2_STM32F405_NOVAF4
+          path: bf/obj/betaflight_2026.6.2_STM32F405_NOVAF4.hex

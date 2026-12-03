@@ -24,8 +24,10 @@
 #define MOTOR2_PIN           PC8
 #define MOTOR3_PIN           PB15
 #define MOTOR4_PIN           PA8
-#define MOTOR5_PIN           PB11
-#define MOTOR6_PIN           PB10
+#define USE_I2C_DEVICE_2
+#define I2C2_SCL_PIN PB10
+#define I2C2_SDA_PIN PB11
+#define MAG_I2C_INSTANCE (I2CDEV_2)
 #define MOTOR7_PIN           PB3
 #define MOTOR8_PIN           PA15
 #define SERVO1_PIN           PB14
@@ -77,8 +79,6 @@
     TIMER_PIN_MAP( 1, PC8 , 2,  0) \
     TIMER_PIN_MAP( 2, PB15, 1,  1) \
     TIMER_PIN_MAP( 3, PA8 , 1,  1) \
-    TIMER_PIN_MAP( 4, PB11, 1,  0) \
-    TIMER_PIN_MAP( 5, PB10, 1,  0) \
     TIMER_PIN_MAP( 6, PB3 , 1,  0) \
     TIMER_PIN_MAP( 7, PA15, 1,  0) \
     TIMER_PIN_MAP( 8, PB14, 3, -1) \

@@ -13,6 +13,11 @@
 #define USE_BARO_DPS310
 #define USE_MAX7456
 #define USE_SDCARD
+#define USE_MAG
+#define USE_MAG_QMC5883
+#define USE_MAG_IST8310
+#define USE_MAG_LIS3MDL
+#define USE_MAG_LIS2MDL
 
 #define BEEPER_PIN           PB9
 #define MOTOR1_PIN           PC9
